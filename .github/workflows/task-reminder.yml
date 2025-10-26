@@ -1,0 +1,15 @@
+name: Task Reminder
+
+on:
+  schedule:
+    # 每分钟执行一次
+    - cron: '* * * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  check-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Task Reminder Function
+        run: |
+          curl -X GET "https://backend.appmiaoda.com/projects/supabase238543825847500800/functions/v1/task-reminder"
